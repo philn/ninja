@@ -327,6 +327,22 @@ string StatusPrinter::FormatProgressStatus(const char* progress_status_format,
         break;
       }
 
+      // OSC 9;4 progress bar for percentage of edges
+      case 'b': {
+        int percent = 0;
+        if (finished_edges_ != 0 && total_edges_ != 0)
+          percent = (100 * finished_edges_) / total_edges_;
+
+        if (finished_edges_ == total_edges_) {
+          snprintf(buf, sizeof(buf), "\e]9;4;0;\e\\");
+        } else {
+          snprintf(buf, sizeof(buf), "\e]9;4;1;%i\e\\", percent);
+        }
+        out += buf;
+
+        break;
+      }
+
 #define FORMAT_TIME_HMMSS(t)                                                \
   "%" PRId64 ":%02" PRId64 ":%02" PRId64 "", (t) / 3600, ((t) % 3600) / 60, \
       (t) % 60
